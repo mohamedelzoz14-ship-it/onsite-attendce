@@ -1,0 +1,113 @@
+/* ============================================================
+ * admin.css — Admin dashboard: KPI cards, charts, filters
+ * ============================================================ */
+
+  /* ============ ADMIN DASHBOARD ============ */
+  .kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:16px;
+    margin-bottom:24px;
+  }
+  .kpi-card{
+    background:var(--white);
+    border:1px solid var(--gray-200);
+    border-radius:var(--radius-md);
+    padding:20px 22px;
+    box-shadow:var(--shadow-sm);
+  }
+  .kpi-card .top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;}
+  .kpi-card .label{font-size:12.5px; font-weight:600; color:var(--gray-600);}
+  .kpi-icon{
+    width:30px; height:30px;
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .kpi-icon svg{width:15px; height:15px;}
+  .kpi-icon.present{background:var(--green-bg); color:var(--green);}
+  .kpi-icon.late{background:var(--amber-bg); color:var(--amber);}
+  .kpi-icon.absent{background:var(--red-bg); color:var(--red);}
+  .kpi-icon.leave{background:var(--gray-100); color:var(--gray-600);}
+  .kpi-card .value{font-size:30px; font-weight:800; letter-spacing:-0.02em;}
+  .kpi-card .delta{font-size:12px; color:var(--gray-500); margin-top:4px;}
+
+  .filters-row{
+    display:flex;
+    gap:10px;
+    padding:16px 22px;
+    border-bottom:1px solid var(--gray-200);
+    flex-wrap:wrap;
+  }
+  .select-chip{
+    padding:8px 12px;
+    border:1px solid var(--gray-200);
+    border-radius:var(--radius-sm);
+    font-size:13px;
+    color:var(--gray-800);
+    background:var(--gray-50);
+  }
+  .select-chip:focus{outline:none; border-color:var(--black);}
+
+  .chart-row{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:16px;
+    margin-bottom:24px;
+  }
+  .chart-card{
+    background:var(--white);
+    border:1px solid var(--gray-200);
+    border-radius:var(--radius-md);
+    padding:20px 22px;
+    box-shadow:var(--shadow-sm);
+  }
+  .chart-card h3{font-size:14px; font-weight:700; margin-bottom:18px;}
+
+  .bar-chart{display:flex; align-items:flex-end; gap:12px; height:140px; padding-top:10px;}
+  .bar-chart .bar-wrap{flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;}
+  .bar-chart .bar{width:100%; max-width:30px; border-radius:5px 5px 0 0; background:var(--black); transition:transform 0.2s var(--ease);}
+  .bar-chart .bar:hover{transform:scaleY(1.03);}
+  .bar-chart .bar-label{font-size:11px; color:var(--gray-500); font-weight:600;}
+
+  .donut-wrap{display:flex; align-items:center; gap:20px;}
+  .donut{
+    width:120px; height:120px;
+    border-radius:50%;
+    background:conic-gradient(var(--black) 0% 78%, var(--gray-300) 78% 90%, var(--gray-100) 90% 100%);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    position:relative;
+  }
+  .donut::after{
+    content:"";
+    width:76px; height:76px;
+    border-radius:50%;
+    background:var(--white);
+    position:absolute;
+  }
+  .donut-center{position:relative; z-index:1; text-align:center;}
+  .donut-center .n{font-size:18px; font-weight:800;}
+  .donut-center .l{font-size:9.5px; color:var(--gray-500); font-weight:600;}
+  .legend{display:flex; flex-direction:column; gap:10px;}
+  .legend-item{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--gray-800);}
+  .legend-item .sw{width:9px; height:9px; border-radius:2px; flex-shrink:0;}
+
+  .store-cell{display:flex; align-items:center; gap:9px;}
+  .store-dot{width:7px; height:7px; border-radius:50%; background:var(--gray-800); flex-shrink:0;}
+
+  .btn-mini{
+    padding:5px 12px;
+    border-radius:100px;
+    font-size:11.5px;
+    font-weight:600;
+    cursor:pointer;
+    border:1px solid var(--gray-200);
+    margin-right:6px;
+    transition:background 0.15s var(--ease), border-color 0.15s var(--ease);
+  }
+  .btn-mini.approve{background:var(--black); color:var(--white); border-color:var(--black);}
+  .btn-mini.approve:hover{background:var(--near-black);}
+  .btn-mini.reject{background:var(--white); color:var(--gray-800);}
+  .btn-mini.reject:hover{background:var(--gray-50); border-color:var(--gray-500);}
+
+  .reason-cell{max-width:220px; white-space:normal; color:var(--gray-600); font-size:12.5px;}

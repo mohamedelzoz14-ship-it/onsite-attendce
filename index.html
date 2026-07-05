@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onsite — Attendance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Stylesheets are split by concern — see README "Folder Structure" -->
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/employee.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/dm.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+
+
+<!-- ============================================================ -->
+<!-- LOGIN VIEW -->
+<!-- ============================================================ -->
+<section id="view-login" class="view active">
+  <div class="login-brand">
+    <div class="brand-mark">
+      <span class="mark"></span>
+      Onsite
+    </div>
+    <div class="login-copy">
+      <h1>Attendance, tracked the way the store actually runs.</h1>
+      <p>One tap to check in, one place to see who's on the floor — built for every store, every shift, every day.</p>
+    </div>
+    <div class="login-foot">
+      <span>222 Stores</span>
+      <span>Real-time status</span>
+      <span>Egypt Retail</span>
+    </div>
+  </div>
+
+  <div class="login-panel">
+    <form class="login-form" id="loginForm">
+      <h2>Sign in</h2>
+      <p class="sub">Use your Employee ID to access your dashboard.</p>
+
+      <div class="login-error" id="loginError">Employee ID not recognized. Try 1001, 1002, or 9000 (admin).</div>
+
+      <div class="field">
+        <label for="empId">Employee ID</label>
+        <input type="text" id="empId" placeholder="e.g. 1001" autocomplete="off" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="empPass">Password</label>
+        <input type="password" id="empPass" placeholder="••••••••" autocomplete="off">
+      </div>
+
+      <button type="submit" class="btn-primary">Sign in</button>
+
+      <div class="divider">or</div>
+
+      <button type="button" class="btn-secondary" id="msBtn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect width="7" height="7" fill="#F35325"/><rect x="9" width="7" height="7" fill="#81BC06"/><rect y="9" width="7" height="7" fill="#05A6F0"/><rect x="9" y="9" width="7" height="7" fill="#FFBA08"/></svg>
+        Continue with Microsoft
+      </button>
+
+      <div class="demo-hint">
+        <strong>Demo access —</strong> Employee: 1001 or 1002 · Admin: 9000. Any password works in this prototype.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- EMPLOYEE DASHBOARD -->
+<!-- ============================================================ -->
+<section id="view-employee" class="view">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="mark"></span>
+        Onsite
+      </div>
+      <nav class="nav-group">
+        <button class="nav-item active" data-emp-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-emp-nav="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Attendance</span>
+        </button>
+        <button class="nav-item" data-emp-nav="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 0 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar" id="empAvatar">M</div>
+          <div class="who">
+            <strong id="empName">Mohamed A.</strong>
+            <span id="empStoreLabel">EG222 · San Stefano</span>
+          </div>
+        </div>
+        <button class="logout-btn" data-logout>Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 id="empGreeting">Good morning, Mohamed</h1>
+          <div class="date-sub" id="empDateSub">Friday, July 3 · EG222 San Stefano</div>
+        </div>
+        <div class="clock-chip">
+          <div class="time" id="liveClock">--:--:--</div>
+          <div class="zone">Cairo (EET)</div>
+        </div>
+      </div>
+
+      <div class="checkin-card">
+        <div class="status-badge out" id="empStatusBadge">
+          <span class="dot"></span>
+          <span id="empStatusText">Not checked in</span>
+        </div>
+
+        <button class="checkin-btn" id="checkinBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="checkinIcon"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          <span class="label" id="checkinLabel">Check In</span>
+          <span class="sub" id="checkinSub">Tap to start shift</span>
+        </button>
+
+        <div class="checkin-meta" id="checkinMeta">Shift starts 9:00 AM · Not yet checked in today</div>
+
+        <div class="location-note" id="locationNote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="locationNoteText">We'll check your location when you check in.</span>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="k">Shift</div>
+          <div class="v" id="statTodayShift">9:00 AM – 6:00 PM</div>
+          <div class="v-sub" id="statTodayShiftLabel">Floor · San Stefano</div>
+        </div>
+        <div class="info-card">
+          <div class="k">This month</div>
+          <div class="v" id="statMonthDays">0 / 0 days</div>
+          <div class="v-sub" id="statMonthLate">0 late arrivals</div>
+        </div>
+        <div class="info-card">
+          <div class="k">Hours this week</div>
+          <div class="v" id="statWeekHours">0 hrs</div>
+          <div class="v-sub">Target: 40 hrs</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Recent attendance</h3>
+          <button class="link" id="requestLeaveBtn" style="background:none; border:none; cursor:pointer; font-family:inherit;">Request leave</button>
+        </div>
+        <div class="location-note checking" id="requestNote" style="margin:14px 22px 0 22px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+          <span id="requestNoteText">Forgot to check out one day? Use "Fix" next to that row to request a correction.</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Check in</th><th>Check out</th><th>Status</th></tr>
+          </thead>
+          <tbody id="empHistoryBody">
+            <tr id="empHistoryEmpty"><td colspan="4" style="text-align:center; color:var(--gray-500); padding:26px;">No attendance recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ADMIN DASHBOARD -->
+<!-- ============================================================ -->
+<section id="view-admin" class="view">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="mark"></span>
+        Onsite
+      </div>
+      <nav class="nav-group">
+        <button class="nav-item active" data-admin-nav="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-admin-nav="employees">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Employees</span>
+        </button>
+        <button class="nav-item" data-admin-nav="attendance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Attendance</span>
+        </button>
+        <button class="nav-item" data-admin-nav="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-6 3 4 5-8"/></svg>
+          <span>Reports</span>
+        </button>
+        <button class="nav-item" data-admin-nav="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 0 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar">E</div>
+          <div class="who">
+            <strong>Ehab Hussein</strong>
+            <span>Store Manager · EG222</span>
+          </div>
+        </div>
+        <button class="logout-btn" data-logout>Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="adminSection-dashboard">
+      <div class="topbar">
+        <div>
+          <h1>Store overview</h1>
+          <div class="date-sub" id="adminDateSub">Friday, July 3 · EG222 San Stefano</div>
+        </div>
+        <div class="clock-chip">
+          <div class="time" id="liveClockAdmin">--:--:--</div>
+          <div class="zone">Cairo (EET)</div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="top">
+            <span class="label">Present</span>
+            <div class="kpi-icon present"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div>
+          </div>
+          <div class="value" id="kpiPresent">0</div>
+          <div class="delta" id="kpiPresentSub">of 0 staff on shift</div>
+        </div>
+        <div class="kpi-card">
+          <div class="top">
+            <span class="label">Late</span>
+            <div class="kpi-icon late"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          </div>
+          <div class="value" id="kpiLate">0</div>
+          <div class="delta" id="kpiLateSub">no late arrivals yet</div>
+        </div>
+        <div class="kpi-card">
+          <div class="top">
+            <span class="label">Absent</span>
+            <div class="kpi-icon absent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></div>
+          </div>
+          <div class="value" id="kpiAbsent">0</div>
+          <div class="delta">not yet checked in</div>
+        </div>
+        <div class="kpi-card">
+          <div class="top">
+            <span class="label">Missing check-out</span>
+            <div class="kpi-icon leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          </div>
+          <div class="value" id="kpiMissing">0</div>
+          <div class="delta">from previous days</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:24px;">
+        <div class="panel-head">
+          <h3>Pending requests</h3>
+          <span class="link" id="pendingRequestsCount">0 pending</span>
+        </div>
+        <div class="location-note checking" id="adminRequestNote" style="margin:0 22px 14px 22px; display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+          <span id="adminRequestNoteText"></span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Employee</th><th>Type</th><th>Date</th><th>Details</th><th>Reason</th><th>Submitted</th><th>Action</th></tr>
+          </thead>
+          <tbody id="pendingRequestsBody">
+            <tr><td colspan="7" style="text-align:center; color:var(--gray-500); padding:26px;">No pending requests.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" style="margin-bottom:24px;">
+        <div class="panel-head">
+          <h3>Overtime to confirm</h3>
+          <span class="link" id="overtimeCount">0 to review</span>
+        </div>
+        <p style="margin:14px 22px 0 22px; font-size:12.5px; color:var(--gray-600);">A data-accuracy check, not a pay decision — confirming just means the recorded hours look right. Actual payroll stays outside this app.</p>
+        <table>
+          <thead>
+            <tr><th>Employee</th><th>Date</th><th>Overtime</th><th>Total worked</th><th>Action</th></tr>
+          </thead>
+          <tbody id="overtimeTableBody">
+            <tr><td colspan="5" style="text-align:center; color:var(--gray-500); padding:26px;">No overtime waiting on confirmation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" style="margin-bottom:24px;">
+        <div class="panel-head">
+          <h3>Lateness patterns this month</h3>
+          <span class="link" id="latenessCount">0 flagged</span>
+        </div>
+        <p style="margin:14px 22px 0 22px; font-size:12.5px; color:var(--gray-600);">Informational only — no action is taken automatically.</p>
+        <table>
+          <thead>
+            <tr><th>Employee</th><th>Late arrivals this month</th><th>Dates</th></tr>
+          </thead>
+          <tbody id="latenessTableBody">
+            <tr><td colspan="3" style="text-align:center; color:var(--gray-500); padding:26px;">No repeated lateness this month.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" style="margin-bottom:24px;">
+        <div class="panel-head">
+          <h3>Store closures</h3>
+          <button class="btn-primary" id="addClosureBtn" style="width:auto; margin-top:0; padding:9px 16px; font-size:13px;">+ Declare closure</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Reason</th><th>Declared</th><th>Action</th></tr>
+          </thead>
+          <tbody id="closuresTableBody">
+            <tr><td colspan="4" style="text-align:center; color:var(--gray-500); padding:26px;">No closures recorded.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-row">
+        <div class="chart-card">
+          <h3>Weekly attendance</h3>
+          <div class="bar-chart">
+            <div class="bar-wrap"><div class="bar" style="height:78%"></div><span class="bar-label">Mon</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:88%"></div><span class="bar-label">Tue</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:70%"></div><span class="bar-label">Wed</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:92%"></div><span class="bar-label">Thu</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:78%"></div><span class="bar-label">Fri</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:55%"></div><span class="bar-label">Sat</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:40%"></div><span class="bar-label">Sun</span></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3>Today's split</h3>
+          <div class="donut-wrap">
+            <div class="donut">
+              <div class="donut-center"><div class="n">78%</div><div class="l">PRESENT</div></div>
+            </div>
+            <div class="legend">
+              <div class="legend-item"><span class="sw" style="background:var(--black)"></span>Present · 14</div>
+              <div class="legend-item"><span class="sw" style="background:var(--gray-300)"></span>Late · 2</div>
+              <div class="legend-item"><span class="sw" style="background:var(--gray-100)"></span>Absent/Leave · 2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Today's attendance</h3>
+          <span class="link">Export</span>
+        </div>
+        <div class="filters-row">
+          <select class="select-chip" id="filterStore">
+            <option value="all">All stores</option>
+            <option value="EG222">EG222 · San Stefano</option>
+          </select>
+          <select class="select-chip" id="filterDate">
+            <option value="today">Today</option>
+            <option value="all">All history</option>
+          </select>
+          <select class="select-chip" id="filterEmployee">
+            <option value="all">All employees</option>
+          </select>
+          <select class="select-chip" id="filterStatus">
+            <option value="all">All statuses</option>
+            <option value="present">Present</option>
+            <option value="late">Late</option>
+            <option value="absent">Absent</option>
+            <option value="missing">Missing check-out</option>
+            <option value="leave">Day off</option>
+            <option value="on_leave">On leave</option>
+          </select>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Employee</th><th>Store</th><th>Shift</th><th>Date</th><th>Check in</th><th>Check out</th><th>Status</th></tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <tr><td colspan="7" style="text-align:center; color:var(--gray-500); padding:26px;">No attendance records yet — check in as an employee to see data here.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+      <!-- /adminSection-dashboard -->
+
+      <div id="adminSection-employees" style="display:none;">
+        <div class="topbar">
+          <div>
+            <h1>Employees</h1>
+            <div class="date-sub">Add, resign, or transfer people on the EG222 roster</div>
+          </div>
+          <button class="btn-primary" id="addEmployeeBtn" style="width:auto; margin-top:0; padding:11px 18px;">+ Add employee</button>
+        </div>
+
+        <div class="panel">
+          <div class="location-note checking" id="employeesNote" style="margin:18px 22px 0 22px; display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+            <span id="employeesNoteText"></span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>ID</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="employeesTableBody">
+              <tr><td colspan="4" style="text-align:center; color:var(--gray-500); padding:26px;">No employees yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- /adminSection-employees -->
+    </main>
+  </div>
+</section>
+
+<section id="view-dm" class="view">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="mark"></span>
+        Onsite
+      </div>
+      <nav class="nav-group">
+        <button class="nav-item active" data-dm-nav="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar" id="dmAvatar">A</div>
+          <div class="who">
+            <strong id="dmName">Amr Fathallah</strong>
+            <span>District Manager</span>
+          </div>
+        </div>
+        <button class="logout-btn" data-logout>Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>District overview</h1>
+          <div class="date-sub" id="dmDateSub">Friday, July 3 · All Stores</div>
+        </div>
+        <div class="clock-chip">
+          <div class="time" id="liveClockDM">--:--:--</div>
+          <div class="zone">Cairo (EET)</div>
+        </div>
+      </div>
+
+      <div class="kpi-grid dm-kpi-grid">
+        <div class="kpi-card">
+          <div class="top"><span class="label">Total Employees</span></div>
+          <div class="value" id="dmTotalEmployees">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="top"><span class="label">Present Today</span></div>
+          <div class="value" id="dmPresent">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="top"><span class="label">Late Today</span></div>
+          <div class="value" id="dmLate">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="top"><span class="label">Absent Today</span></div>
+          <div class="value" id="dmAbsent">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="top"><span class="label">Off Today</span></div>
+          <div class="value" id="dmOff">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="top"><span class="label">On Leave Today</span></div>
+          <div class="value" id="dmOnLeave">0</div>
+        </div>
+      </div>
+
+      <div class="chart-panel-row">
+        <div class="chart-panel">
+          <h3>Attendance trend (last 30 days)</h3>
+          <div class="chart-wrap"><canvas id="dmChartAttendance"></canvas></div>
+        </div>
+        <div class="chart-panel">
+          <h3>Late trend (last 30 days)</h3>
+          <div class="chart-wrap"><canvas id="dmChartLate"></canvas></div>
+        </div>
+        <div class="chart-panel">
+          <h3>Daily attendance %</h3>
+          <div class="chart-wrap"><canvas id="dmChartPercentage"></canvas></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:24px;">
+        <div class="panel-head">
+          <h3>Stores overview</h3>
+        </div>
+        <div class="stores-grid" id="dmStoresGrid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Live employee attendance</h3>
+          <button class="btn-export" id="dmExportBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg>
+            Export to Excel
+          </button>
+        </div>
+        <div class="filters-row">
+          <select class="select-chip" id="dmFilterDate"></select>
+          <select class="select-chip" id="dmFilterStore">
+            <option value="all">All stores</option>
+          </select>
+          <select class="select-chip" id="dmFilterEmployee">
+            <option value="all">All employees</option>
+          </select>
+          <select class="select-chip" id="dmFilterShift">
+            <option value="all">All shifts</option>
+          </select>
+          <input type="text" class="search-input" id="dmSearchInput" placeholder="Search by ID or name…">
+        </div>
+        <table>
+          <thead>
+            <tr><th>Employee ID</th><th>Employee Name</th><th>Store</th><th>Shift</th><th>Status</th><th>Check In</th><th>Check Out</th><th>Working Hours</th></tr>
+          </thead>
+          <tbody id="dmTableBody">
+            <tr><td colspan="8" style="text-align:center; color:var(--gray-500); padding:26px;">No attendance records match these filters.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- Chart.js + SheetJS — used only by the District Manager dashboard (js/pages/dmPage.js) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- Entry point — ES module, wires routing + all pages. See /js/main.js -->
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
